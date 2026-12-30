@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هوش مصنوعی — آرشیو اخبار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #141c2e;
+      --topbar-bg: rgba(9, 13, 22, 0.78);
+      --input-bg: rgba(255, 255, 255, 0.04);
+      --text: #f1f5f9;
+      --text-body: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --seg-bg: rgba(255, 255, 255, 0.05);
+      --seg-active: rgba(255, 255, 255, 0.12);
+      --chip-bg: rgba(255, 255, 255, 0.05);
+      --btn-hover: rgba(255, 255, 255, 0.07);
+      --accent: #38bdf8;
+
+
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --track-bg: rgba(255, 255, 255, 0.1);
+      --toast-bg: #1e293b;
+      --toast-text: #f8fafc;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #ffffff;
+      --topbar-bg: rgba(248, 250, 252, 0.82);
+      --input-bg: rgba(15, 23, 42, 0.04);
+      --text: #0f172a;
+      --text-body: #475569;
+      --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(15, 23, 42, 0.2);
+      --seg-bg: rgba(15, 23, 42, 0.05);
+      --seg-active: #ffffff;
+      --chip-bg: rgba(15, 23, 42, 0.04);
+      --btn-hover: rgba(15, 23, 42, 0.06);
+      --accent: #0284c7;
+
+
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-border: rgba(2, 132, 199, 0.3);
+      --track-bg: rgba(15, 23, 42, 0.1);
+      --toast-bg: #0f172a;
+      --toast-text: #f8fafc;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+
+
+    * { box-sizing: border-box; }
+
+
+    bdi {
+      unicode-bidi: isolate;
+    }
+
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Vazirmatn, Vazir, Tahoma, Arial, sans-serif;
+      direction: rtl;
+      text-align: right;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+
+    .brand-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+
+    .search-wrap {
+      flex: 1 1 auto;
+      max-width: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+
+    .search-wrap svg {
+      position: absolute;
+      right: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+
+    .search-input {
+      width: 100%;
+      padding: 7px 34px 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+
+    .search-input::placeholder { color: var(--text-muted); }
+
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+
+    .top-actions {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+
+    .icon-btn:hover {
+      background: var(--btn-hover);
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+
+    .icon-btn.active {
+
+
+      background: var(--accent-soft);
+
+
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px 60px;
+    }
+
+
+
+
+    .audio-shell {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .audio-bar.playing {
+      border-color: var(--accent-border);
+    }
+    .audio-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .audio-play-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .audio-play-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .audio-play-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+    .audio-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .audio-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .audio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .audio-badge svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+      }
+    .audio-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .audio-progress-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 120px;
+    }
+    .audio-progress {
+      position: relative;
+      flex: 1 1 auto;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .audio-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+    .audio-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      white-space: nowrap;
+      min-width: 72px;
+      text-align: center;
+    }
+    .audio-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .audio-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .audio-mini-btn svg { width: 13px; height: 13px; }
+    .audio-mini-btn:hover {
+      background: var(--btn-hover);
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+    .audio-mini-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .audio-drawer {
+      margin-top: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: var(--shadow-hover);
+      max-height: 240px;
+      overflow-y: auto;
+      display: none;
+    }
+    .audio-drawer.open { display: block; }
+    .audio-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      transition: background 0.14s ease;
+    }
+    .audio-item:hover { background: var(--btn-hover); }
+    .audio-item.active { background: var(--accent-soft); }
+    .audio-item-main {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      padding: 0;
+    }
+    .audio-item-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--chip-bg);
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .audio-item.active .audio-item-icon {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .audio-item-icon svg { width: 12px; height: 12px; }
+    .audio-item-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 12px;
+    }
+    .audio-item-name {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+    .audio-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+
+
+      direction: rtl; unicode-bidi: isolate;
+    }
+    .audio-dl-link {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .audio-dl-link:hover {
+      background: var(--chip-bg);
+      color: var(--text);
+    }
+    .audio-dl-link svg { width: 13px; height: 13px; }
+    .audio-empty {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex: 1 1 auto;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--seg-bg);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+
+    .seg-btn:hover { color: var(--text); }
+
+
+    .seg-btn.active {
+      background: var(--seg-active);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+
+    .select-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+
+    .filter-select {
+      height: 32px;
+
+
+      padding: 0 12px 0 28px;
+      direction: rtl;
+      text-align: right;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+
+    .filter-select:hover, .filter-select:focus {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+
+    .results-meta {
+      margin-right: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+
+    .cat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+
+    .sep {
+      opacity: 0.45;
+      font-size: 10px;
+    }
+
+
+    .modality-tag {
+      margin-right: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-body);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+
+
+      direction: rtl;
+
+
+      text-align: right;
+      unicode-bidi: isolate;
+      word-break: break-word;
+      letter-spacing: -0.005em;
+    }
+
+
+
+
+    .card-subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      unicode-bidi: isolate;
+      word-break: break-word;
+      margin-top: -6px;
+    }
+
+
+    .card-summary {
+      margin: 0;
+      font-size: 13.5px;
+
+
+      line-height: 1.95;
+      direction: rtl;
+      text-align: right;
+      color: var(--text-body);
+      flex: 1 1 auto;
+    }
+
+
+
+
+    .card-related {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      direction: rtl;
+      text-align: right;
+      padding-top: 2px;
+    }
+    .related-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      direction: rtl;
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .related-row svg {
+      width: 13px;
+      height: 13px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+
+    .tag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+
+    .tag-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+
+    .tag-btn:hover {
+      background: var(--btn-hover);
+      color: var(--text);
+    }
+
+
+    .tag-btn.active-star {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+
+    .tag-btn.active-comfy {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+
+
+    .tag-btn.active-later {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+
+    .tag-btn.active-archive {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--text);
+    }
+
+
+    body.light .tag-btn.active-star { color: #b45309; }
+    body.light .tag-btn.active-comfy { color: #047857; }
+    body.light .tag-btn.active-later { color: #0369a1; }
+
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-body);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+
+    .source-link:hover {
+      background: var(--btn-hover);
+      color: var(--text);
+    }
+
+
+    .source-link svg {
+      width: 13px;
+      height: 13px;
+    }
+
+
+    .state-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(70px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transition: all 0.2s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .topbar-inner { flex-wrap: wrap; padding: 10px 14px; }
+      .search-wrap { order: 3; max-width: none; width: 100%; }
+      .container { padding: 14px 14px 50px; }
+      .results-meta { width: 100%; margin-right: 0; }
+      .modality-tag { margin-right: 0; }
+
+
+      .audio-bar { flex-wrap: wrap; gap: 8px 10px; }
+      .audio-progress-wrap { order: 3; width: 100%; }
+      .audio-actions { margin-right: auto; }
+      .audio-meta { max-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">هوش مصنوعی</span>
+        <span class="brand-count" id="totalCount">...</span>
+      </div>
+
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="جستجو در عنوان، خلاصه، منبع یا موضوع...">
+      </div>
+
+
+      <div class="top-actions">
+        <button class="icon-btn" id="bookmarkTopBtn" type="button" title="نشان‌شده‌ها">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span id="bookmarkedCount">۰</span>
+        </button>
+        <button class="icon-btn" id="refreshBtn" type="button" title="بروزرسانی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" title="تغییر پوسته"></button>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="container">
+
+
+    <section class="audio-shell" id="audioShell" aria-label="پخش‌کننده خلاصه صوتی">
+      <div class="audio-bar" id="audioBar">
+        <button class="audio-play-btn" id="audioPlayBtn" type="button" title="پخش / توقف" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <div class="audio-info">
+          <span class="audio-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span id="audioLabel">آخرین خلاصه صوتی</span>
+          </span>
+          <span class="audio-meta" id="audioMeta">در حال بررسی...</span>
+        </div>
+        <div class="audio-progress-wrap" id="audioProgressWrap">
+          <div class="audio-progress" id="audioProgress" role="slider" aria-label="موقعیت پخش" tabindex="0">
+            <div class="audio-progress-fill" id="audioProgressFill"></div>
+          </div>
+          <span class="audio-time" id="audioTime">0:00 / 0:00</span>
+        </div>
+        <div class="audio-actions">
+          <a class="audio-mini-btn" id="audioDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" title="دانلود فایل صوتی" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <button class="audio-mini-btn" id="audioListToggle" type="button" style="display:none;">
+            <span>صوت‌های قبلی</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="audio-drawer" id="audioDrawer"></div>
+      <audio id="audioEl" preload="none" style="display:none;"></audio>
+    </section>
+    <div class="filter-bar">
+      <div class="segmented" id="viewTabs">
+        <button class="seg-btn active" data-view="all" type="button">همه</button>
+        <button class="seg-btn" data-view="bookmarked" type="button">نشان‌شده‌ها</button>
+        <button class="seg-btn" data-view="comfy" type="button">ComfyUI</button>
+      </div>
+
+
+      <div class="select-wrap">
+        <select id="categorySelect" class="filter-select" aria-label="دسته">
+          <option value="">همه دسته‌ها</option>
+          <option value="مدل‌های آنلاین / API">مدل‌های آنلاین / API</option>
+          <option value="مدل‌های لوکال / متن‌باز">مدل‌های لوکال / متن‌باز</option>
+          <option value="ایجنت‌ها و ابزارهای کاربردی">ایجنت‌ها و ابزارهای کاربردی</option>
+          <option value="قابلیت‌های آزمایشی و لو رفته">قابلیت‌های آزمایشی و لو رفته</option>
+          <option value="پژوهش و مقالات">پژوهش و مقالات</option>
+          <option value="کسب‌وکار، سیاست و امنیت">کسب‌وکار، سیاست و امنیت</option>
+        </select>
+
+
+        <select id="modalitySelect" class="filter-select" aria-label="نوع مدل">
+          <option value="">همه انواع</option>
+          <option value="متنی / LLM">متنی / LLM</option>
+          <option value="کدنویسی">کدنویسی</option>
+          <option value="تصویر">تصویر</option>
+          <option value="ویدیو">ویدیو</option>
+          <option value="صوت و موسیقی">صوت و موسیقی</option>
+          <option value="چندوجهی">چندوجهی</option>
+          <option value="سه‌بعدی / فضایی">سه‌بعدی / فضایی</option>
+          <option value="عمومی / ایجنت">عمومی / ایجنت</option>
+        </select>
+
+
+        <select id="tagSelect" class="filter-select" aria-label="برچسب شخصی">
+          <option value="">همه برچسب‌ها</option>
+          <option value="مهم">مهم</option>
+          <option value="تست ComfyUI">تست ComfyUI</option>
+          <option value="بررسی بعدی">بررسی بعدی</option>
+          <option value="آرشیو">آرشیو</option>
+        </select>
+      </div>
+
+
+      <div class="results-meta" id="resultsInfo"></div>
+    </div>
+
+
+    <section class="grid" id="cardsContainer">
+      <div class="state-box">در حال دریافت اخبار از شیت...</div>
+    </section>
+  </main>
+
+
+  <div id="toast" class="toast"></div>
+
+
+  <script>
+    const CAT_COLORS = {
+      'مدل‌های آنلاین / API': '#6366f1',
+      'مدل‌های لوکال / متن‌باز': '#14b8a6',
+      'ایجنت‌ها و ابزارهای کاربردی': '#10b981',
+      'قابلیت‌های آزمایشی و لو رفته': '#f59e0b',
+      'پژوهش و مقالات': '#0ea5e9',
+      'کسب‌وکار، سیاست و امنیت': '#f43f5e'
+    };
+
+
+    const SVG_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const SVG_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const SVG_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    const SVG_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+
+
+    const SVG_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+    const SVG_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+
+    const TAG_DEFS = [
+      { key: 'مهم', activeClass: 'active-star', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
+      { key: 'تست ComfyUI', activeClass: 'active-comfy', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>' },
+      { key: 'بررسی بعدی', activeClass: 'active-later', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>' },
+      { key: 'آرشیو', activeClass: 'active-archive', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>' }
+    ];
+
+
+    let allItems = [];
+    let state = {
+      query: '',
+      view: 'all',
+      category: '',
+      modality: '',
+      tag: ''
+    };
+    let toastTimer = null;
+
+
+    let audioFiles = [];
+    let currentAudioId = null;
+    let loadingAudioId = null;
+    const audioBlobCache = {};
+
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        el.classList.remove('show');
+      }, 2000);
+    }
+
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+
+
+
+    function toShamsi(isoStr, includeTime) {
+      const s = String(isoStr || '').trim();
+      if (!s) return '';
+      const m = s.match(/(\d{4})-(\d{2})-(\d{2})(?:[ _T](\d{2}):?(\d{2}))?/);
+      if (!m) return s;
+      const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0));
+      let formatted;
+      try {
+        formatted = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }).format(d);
+      } catch (e) {
+        formatted = m[1] + '/' + m[2] + '/' + m[3];
+      }
+      if (includeTime && m[4] && m[5]) {
+        const hh = Number(m[4]).toLocaleString('fa-IR', { minimumIntegerDigits: 2, useGrouping: false });
+        const mm = Number(m[5]).toLocaleString('fa-IR', { minimumIntegerDigits: 2, useGrouping: false });
+        return formatted + '، ' + hh + ':' + mm;
+      }
+      return formatted;
+    }
+
+
+    function getAudioDateLabel(file) {
+      if (!file) return '';
+      const src = String(file.name || '');
+      if (/\d{4}-\d{2}-\d{2}[ _T]\d{2}:?\d{2}/.test(src)) {
+        return toShamsi(src, true);
+      }
+      if (file.date) {
+        return toShamsi(file.date, true);
+      }
+      return src;
+    }
+
+
+
+
+    function bidiSafe(rawText) {
+      const s = String(rawText || '');
+      const re = /(\d{4}-\d{2}-\d{2}|[A-Za-z][A-Za-z0-9._/:+-]*(?:\s+[A-Za-z0-9._/:+-]+)*)/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = re.exec(s)) !== null) {
+        out += escapeHtml(s.slice(last, m.index));
+
+
+        if (/^\d{4}-\d{2}-\d{2}$/.test(m[0])) {
+          out += '<bdi dir="rtl">' + escapeHtml(toShamsi(m[0])) + '</bdi>';
+        } else {
+          out += '<bdi dir="ltr">' + escapeHtml(m[0]) + '</bdi>';
+        }
+        last = re.lastIndex;
+      }
+      out += escapeHtml(s.slice(last));
+      return out;
+    }
+
+
+    function buildRelatedHtml(rawRelated) {
+      const parts = String(rawRelated || '')
+        .split(/[;؛]/)
+        .map(function(p) { return p.trim(); })
+        .filter(Boolean);
+      return parts.map(function(part) {
+        const dashIdx = part.indexOf('—');
+        let body;
+        if (dashIdx !== -1) {
+          const left = part.slice(0, dashIdx).trim();
+          const right = part.slice(dashIdx + 1).trim();
+
+
+          body = bidiSafe(left) + ' — ' + bidiSafe(right);
+        } else {
+          body = bidiSafe(part);
+        }
+        return '<div class="related-row">' + SVG_LINK + '<span>' + body + '</span></div>';
+      }).join('');
+    }
+
+
+    function normalizeTag(t) {
+      return String(t || '').replace(/[\u2B50\u{1F9EA}\u{1F516}\u{1F4E6}]/gu, '').trim();
+    }
+
+
+    function isComfyItem(item) {
+
+
+      const hay = ((item.shortTitle || '') + ' ' + item.title + ' ' + item.summary + ' ' + item.source + ' ' + item.related).toLowerCase();
+      return hay.indexOf('comfy') !== -1 || hay.indexOf('کامفی') !== -1 || hay.indexOf('tatami') !== -1;
+    }
+
+
+
+
+    function formatClock(seconds) {
+      if (!isFinite(seconds) || seconds < 0) return '0:00';
+      const total = Math.floor(seconds);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+
+    function formatSizeLabel(sizeKB) {
+      const n = Number(sizeKB) || 0;
+      if (n >= 1024) {
+        return (n / 1024).toFixed(1) + ' MB';
+      }
+      return n + ' KB';
+    }
+
+
+    function base64ToBlobUrl(base64, mimeType) {
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const blob = new Blob([bytes], { type: mimeType || 'audio/mpeg' });
+      return URL.createObjectURL(blob);
+    }
+
+
+    function getCurrentAudioItem() {
+      for (let i = 0; i < audioFiles.length; i++) {
+        if (audioFiles[i].id === currentAudioId) return audioFiles[i];
+      }
+      return audioFiles.length > 0 ? audioFiles[0] : null;
+    }
+
+
+    function updateAudioBarUI() {
+      const bar = document.getElementById('audioBar');
+      const playBtn = document.getElementById('audioPlayBtn');
+      const labelEl = document.getElementById('audioLabel');
+      const metaEl = document.getElementById('audioMeta');
+      const dlBtn = document.getElementById('audioDownloadBtn');
+      const listToggle = document.getElementById('audioListToggle');
+      const progressWrap = document.getElementById('audioProgressWrap');
+      const audioEl = document.getElementById('audioEl');
+
+
+      const item = getCurrentAudioItem();
+      if (!item) {
+        playBtn.disabled = true;
+        playBtn.innerHTML = SVG_PLAY;
+        labelEl.textContent = 'خلاصه صوتی';
+        metaEl.textContent = 'هنوز فایل صوتی‌ای ذخیره نشده است';
+        dlBtn.style.display = 'none';
+        listToggle.style.display = 'none';
+        progressWrap.style.display = 'none';
+        bar.classList.remove('playing');
+        return;
+      }
+
+
+      playBtn.disabled = false;
+      progressWrap.style.display = 'flex';
+      const isLatest = (audioFiles[0] && item.id === audioFiles[0].id);
+      labelEl.textContent = isLatest ? 'آخرین خلاصه صوتی' : 'خلاصه صوتی';
+
+
+      const audioDateLabel = getAudioDateLabel(item);
+      metaEl.innerHTML = '<bdi dir="rtl">' + escapeHtml(audioDateLabel || item.name) + '</bdi>' +
+        (item.sizeKB ? ' · <bdi dir="ltr">' + escapeHtml(formatSizeLabel(item.sizeKB)) + '</bdi>' : '');
+      metaEl.title = item.name;
+
+
+      if (item.downloadUrl) {
+        dlBtn.href = item.downloadUrl;
+        dlBtn.style.display = 'inline-flex';
+      } else {
+        dlBtn.style.display = 'none';
+      }
+
+
+      listToggle.style.display = audioFiles.length > 1 ? 'inline-flex' : 'none';
+
+
+      const isPlaying = (currentAudioId === item.id && !audioEl.paused && !audioEl.ended);
+      bar.classList.toggle('playing', isPlaying);
+
+
+      if (loadingAudioId === item.id) {
+        playBtn.innerHTML = '<span class="audio-spinner"></span>';
+      } else if (isPlaying) {
+        playBtn.innerHTML = SVG_PAUSE;
+      } else {
+        playBtn.innerHTML = SVG_PLAY;
+      }
+    }
+
+
+    function renderAudioDrawer() {
+      const drawer = document.getElementById('audioDrawer');
+      if (audioFiles.length <= 1) {
+        drawer.innerHTML = '';
+        drawer.classList.remove('open');
+        document.getElementById('audioListToggle').classList.remove('active');
+        return;
+      }
+
+
+      const audioEl = document.getElementById('audioEl');
+      const frag = document.createDocumentFragment();
+      audioFiles.forEach(function(file, idx) {
+        const row = document.createElement('div');
+        const isCurrent = (file.id === currentAudioId);
+        const isPlaying = isCurrent && !audioEl.paused && !audioEl.ended;
+        row.className = 'audio-item' + (isCurrent ? ' active' : '');
+
+
+        const mainBtn = document.createElement('button');
+        mainBtn.type = 'button';
+        mainBtn.className = 'audio-item-main';
+        mainBtn.innerHTML =
+          '<span class="audio-item-icon">' + (loadingAudioId === file.id ? '<span class="audio-spinner"></span>' : (isPlaying ? SVG_PAUSE : SVG_PLAY)) + '</span>' +
+          '<span class="audio-item-text">' +
+            '<span class="audio-item-name"><bdi dir="ltr">' + escapeHtml(file.name) + '</bdi></span>' +
+
+
+            '<span class="audio-item-meta">' + escapeHtml(getAudioDateLabel(file) || '') + (file.sizeKB ? ' · <bdi dir="ltr">' + escapeHtml(formatSizeLabel(file.sizeKB)) + '</bdi>' : '') + (idx === 0 ? ' · جدیدترین' : '') + '</span>' +
+          '</span>';
+        mainBtn.addEventListener('click', function() {
+          selectAndToggleAudio(file.id);
+        });
+        row.appendChild(mainBtn);
+
+
+        if (file.downloadUrl) {
+          const dl = document.createElement('a');
+          dl.className = 'audio-dl-link';
+          dl.href = file.downloadUrl;
+          dl.target = '_blank';
+          dl.rel = 'noopener noreferrer';
+          dl.title = 'دانلود';
+          dl.innerHTML = SVG_DL;
+          row.appendChild(dl);
+        }
+
+
+        frag.appendChild(row);
+      });
+
+
+      drawer.innerHTML = '';
+      drawer.appendChild(frag);
+    }
+
+
+    function selectAndToggleAudio(fileId) {
+      const audioEl = document.getElementById('audioEl');
+      if (loadingAudioId === fileId) return;
+
+
+      if (currentAudioId === fileId && audioEl.src) {
+        if (audioEl.paused) {
+          audioEl.play().catch(function() {
+            showToast('خطا در پخش فایل صوتی');
+          });
+        } else {
+          audioEl.pause();
+        }
+        updateAudioBarUI();
+        renderAudioDrawer();
+        return;
+      }
+
+
+      currentAudioId = fileId;
+      document.getElementById('audioProgressFill').style.width = '0%';
+      document.getElementById('audioTime').textContent = '0:00 / 0:00';
+
+
+      if (audioBlobCache[fileId]) {
+        audioEl.src = audioBlobCache[fileId];
+        audioEl.play().catch(function() {
+          showToast('خطا در پخش فایل صوتی');
+        });
+        updateAudioBarUI();
+        renderAudioDrawer();
+        return;
+      }
+
+
+      loadingAudioId = fileId;
+      updateAudioBarUI();
+      renderAudioDrawer();
+
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          loadingAudioId = null;
+          if (!res || !res.ok || !res.base64) {
+            showToast(res && res.error ? res.error : 'خطا در بارگذاری فایل صوتی');
+            updateAudioBarUI();
+            renderAudioDrawer();
+            return;
+          }
+          try {
+            const url = base64ToBlobUrl(res.base64, res.mimeType);
+            audioBlobCache[fileId] = url;
+            if (currentAudioId === fileId) {
+              audioEl.src = url;
+              audioEl.play().catch(function() {
+                showToast('برای پخش روی دکمه پخش کلیک کن');
+              });
+            }
+          } catch (e) {
+            showToast('خطا در پردازش فایل صوتی');
+          }
+          updateAudioBarUI();
+          renderAudioDrawer();
+        })
+        .withFailureHandler(function(err) {
+          loadingAudioId = null;
+          showToast('خطا: ' + (err && err.message ? err.message : 'نامشخص'));
+          updateAudioBarUI();
+          renderAudioDrawer();
+        })
+        .getAudioBase64(fileId);
+    }
+
+
+    function loadAudioFiles() {
+      google.script.run
+        .withSuccessHandler(function(files) {
+          audioFiles = Array.isArray(files) ? files : [];
+          if (!currentAudioId && audioFiles.length > 0) {
+            currentAudioId = audioFiles[0].id;
+          } else if (currentAudioId && !audioFiles.some(function(f) { return f.id === currentAudioId; })) {
+            currentAudioId = audioFiles.length > 0 ? audioFiles[0].id : null;
+          }
+          updateAudioBarUI();
+          renderAudioDrawer();
+        })
+        .withFailureHandler(function() {
+          audioFiles = [];
+          document.getElementById('audioMeta').textContent = 'خطا در بررسی پوشه صوتی';
+          document.getElementById('audioPlayBtn').disabled = true;
+        })
+        .getAudioFiles();
+    }
+
+
+    function initAudioPlayer() {
+      const audioEl = document.getElementById('audioEl');
+      const playBtn = document.getElementById('audioPlayBtn');
+      const progress = document.getElementById('audioProgress');
+      const progressFill = document.getElementById('audioProgressFill');
+      const timeEl = document.getElementById('audioTime');
+      const listToggle = document.getElementById('audioListToggle');
+      const drawer = document.getElementById('audioDrawer');
+
+
+      playBtn.addEventListener('click', function() {
+        const item = getCurrentAudioItem();
+        if (!item) return;
+        selectAndToggleAudio(item.id);
+      });
+
+
+      listToggle.addEventListener('click', function() {
+        const isOpen = drawer.classList.toggle('open');
+        listToggle.classList.toggle('active', isOpen);
+      });
+
+
+      progress.addEventListener('click', function(e) {
+        if (!isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        audioEl.currentTime = ratio * audioEl.duration;
+      });
+
+
+      audioEl.addEventListener('timeupdate', function() {
+        if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+          const pct = (audioEl.currentTime / audioEl.duration) * 100;
+          progressFill.style.width = pct + '%';
+          timeEl.textContent = formatClock(audioEl.currentTime) + ' / ' + formatClock(audioEl.duration);
+        }
+      });
+
+
+      audioEl.addEventListener('loadedmetadata', function() {
+        timeEl.textContent = formatClock(audioEl.currentTime) + ' / ' + formatClock(audioEl.duration);
+      });
+
+
+      audioEl.addEventListener('play', function() {
+        updateAudioBarUI();
+        renderAudioDrawer();
+      });
+
+
+      audioEl.addEventListener('pause', function() {
+        updateAudioBarUI();
+        renderAudioDrawer();
+      });
+
+
+      audioEl.addEventListener('ended', function() {
+        progressFill.style.width = '100%';
+        updateAudioBarUI();
+        renderAudioDrawer();
+      });
+    }
+
+
+    function syncUI() {
+      document.querySelectorAll('#viewTabs .seg-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.view === state.view);
+      });
+      document.getElementById('bookmarkTopBtn').classList.toggle('active', state.view === 'bookmarked');
+    }
+
+
+    function updateStats() {
+      const total = allItems.length;
+      const bookmarked = allItems.filter(function(i) { return normalizeTag(i.personalTag) !== ''; }).length;
+      document.getElementById('totalCount').textContent = total.toLocaleString('fa-IR') + ' خبر';
+      document.getElementById('bookmarkedCount').textContent = bookmarked.toLocaleString('fa-IR');
+    }
+
+
+    function getFilteredItems() {
+      const q = state.query.trim().toLowerCase();
+      return allItems.filter(function(item) {
+        const tag = normalizeTag(item.personalTag);
+        if (state.view === 'bookmarked' && !tag) return false;
+        if (state.view === 'comfy' && !isComfyItem(item)) return false;
+        if (state.category && item.category !== state.category) return false;
+        if (state.modality && item.modality !== state.modality) return false;
+        if (state.tag && tag !== state.tag) return false;
+        if (q) {
+
+
+          const hay = ((item.shortTitle || '') + ' ' + item.title + ' ' + item.summary + ' ' + item.source + ' ' + item.modality + ' ' + item.related + ' ' + item.category).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+
+    function render() {
+      updateStats();
+      syncUI();
+
+
+      const filtered = getFilteredItems();
+      document.getElementById('resultsInfo').textContent =
+        filtered.length.toLocaleString('fa-IR') + ' مورد از ' + allItems.length.toLocaleString('fa-IR');
+
+
+      const container = document.getElementById('cardsContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="state-box">خبری با این فیلتر پیدا نشد.</div>';
+        return;
+      }
+
+
+      const frag = document.createDocumentFragment();
+      filtered.forEach(function(item) {
+        const dotColor = CAT_COLORS[item.category] || '#64748b';
+        const activeTag = normalizeTag(item.personalTag);
+
+
+        const card = document.createElement('article');
+        card.className = 'card';
+
+
+        const meta = document.createElement('div');
+        meta.className = 'card-meta';
+        meta.innerHTML =
+          '<span class="cat-label"><span class="cat-dot" style="background:' + dotColor + ';"></span>' + escapeHtml(item.category || 'سایر') + '</span>' +
+          (item.source ? '<span class="sep">•</span><span>' + escapeHtml(item.source) + '</span>' : '') +
+
+
+          (item.date ? '<span class="sep">•</span><span dir="rtl">' + escapeHtml(toShamsi(item.date)) + '</span>' : '') +
+          (item.modality ? '<span class="modality-tag">' + escapeHtml(item.modality) + '</span>' : '');
+        card.appendChild(meta);
+
+
+
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'card-title';
+        titleEl.innerHTML = bidiSafe(item.shortTitle || item.title);
+        card.appendChild(titleEl);
+
+
+        if (item.shortTitle && item.title && item.shortTitle !== item.title) {
+          const subEl = document.createElement('div');
+          subEl.className = 'card-subtitle';
+          subEl.textContent = item.title;
+          card.appendChild(subEl);
+        }
+
+
+        if (item.summary) {
+          const sumEl = document.createElement('p');
+          sumEl.className = 'card-summary';
+
+
+          sumEl.innerHTML = bidiSafe(item.summary);
+          card.appendChild(sumEl);
+        }
+
+
+        if (item.related) {
+          const relEl = document.createElement('div');
+
+
+          relEl.className = 'card-related';
+
+
+          relEl.innerHTML = buildRelatedHtml(item.related);
+          card.appendChild(relEl);
+        }
+
+
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+
+
+        const tagGroup = document.createElement('div');
+        tagGroup.className = 'tag-group';
+        TAG_DEFS.forEach(function(def) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag-btn' + (activeTag === def.key ? ' ' + def.activeClass : '');
+          btn.innerHTML = def.icon + '<span>' + escapeHtml(def.key) + '</span>';
+          btn.addEventListener('click', function() {
+            handleTagClick(item, def.key);
+          });
+          tagGroup.appendChild(btn);
+        });
+        footer.appendChild(tagGroup);
+
+
+        if (item.url) {
+          const link = document.createElement('a');
+          link.className = 'source-link';
+          link.href = item.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.innerHTML = '<span>منبع</span>' + SVG_EXT;
+          footer.appendChild(link);
+        }
+
+
+        card.appendChild(footer);
+        frag.appendChild(card);
+      });
+
+
+      container.innerHTML = '';
+      container.appendChild(frag);
+    }
+
+
+    function handleTagClick(item, clickedTag) {
+      const prevTag = item.personalTag || '';
+      const normPrev = normalizeTag(prevTag);
+      const nextTag = (normPrev === clickedTag) ? '' : clickedTag;
+
+
+      item.personalTag = nextTag;
+      render();
+
+
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast(nextTag ? 'ذخیره شد: ' + nextTag : 'برچسب حذف شد');
+        })
+        .withFailureHandler(function(err) {
+          item.personalTag = prevTag;
+          render();
+          showToast('خطا در ذخیره: ' + (err && err.message ? err.message : 'نامشخص'));
+        })
+        .setPersonalTag(item.rowIndex, nextTag);
+    }
+
+
+    function loadNews() {
+      const refreshBtn = document.getElementById('refreshBtn');
+      refreshBtn.style.opacity = '0.5';
+      google.script.run
+        .withSuccessHandler(function(data) {
+          allItems = Array.isArray(data) ? data : [];
+          refreshBtn.style.opacity = '1';
+          render();
+        })
+        .withFailureHandler(function(err) {
+          refreshBtn.style.opacity = '1';
+          document.getElementById('cardsContainer').innerHTML =
+            '<div class="state-box">خطا در دریافت داده‌ها: ' + escapeHtml(err && err.message ? err.message : 'نامشخص') + '</div>';
+        })
+        .getNews();
+    }
+
+
+    function initTheme() {
+      const btn = document.getElementById('themeBtn');
+      function updateIcon() {
+        btn.innerHTML = document.body.classList.contains('light') ? SVG_MOON : SVG_SUN;
+      }
+      try {
+        if (localStorage.getItem('aiNewsTheme') === 'light') {
+          document.body.classList.add('light');
+        }
+      } catch (e) {}
+      updateIcon();
+
+
+      btn.addEventListener('click', function() {
+        const isLight = document.body.classList.toggle('light');
+        updateIcon();
+        try {
+          localStorage.setItem('aiNewsTheme', isLight ? 'light' : 'dark');
+        } catch (e) {}
+      });
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initTheme();
+
+
+      initAudioPlayer();
+
+
+      document.getElementById('searchInput').addEventListener('input', function(e) {
+        state.query = e.target.value;
+        render();
+      });
+
+
+      document.getElementById('categorySelect').addEventListener('change', function(e) {
+        state.category = e.target.value;
+        render();
+      });
+
+
+      document.getElementById('modalitySelect').addEventListener('change', function(e) {
+        state.modality = e.target.value;
+        render();
+      });
+
+
+      document.getElementById('tagSelect').addEventListener('change', function(e) {
+        state.tag = e.target.value;
+        render();
+      });
+
+
+      document.querySelectorAll('#viewTabs .seg-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          state.view = btn.dataset.view;
+          render();
+        });
+      });
+
+
+      document.getElementById('bookmarkTopBtn').addEventListener('click', function() {
+        state.view = (state.view === 'bookmarked') ? 'all' : 'bookmarked';
+        render();
+      });
+
+
+
+
+      document.getElementById('refreshBtn').addEventListener('click', function() {
+        loadNews();
+        loadAudioFiles();
+      });
+
+
+      loadNews();
+
+
+      loadAudioFiles();
+    });
+  </script>
+</body>
+</html>
