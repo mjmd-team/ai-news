@@ -275,10 +275,15 @@ def send_audio(file_info):
     stamp = file_info["name"].replace("_ai_news.mp3", "").replace("_", " ")
     caption = f"🎧 خلاصه صوتی خبرهای هوش مصنوعی\n{stamp}"
     try:
-        return telegram(["sendAudio", "--chat-id", GROUP_ID,
+        result = telegram(["sendAudio", "--chat-id", GROUP_ID,
                          "--message-thread-id", TOPIC_AUDIO,
                          "--file", str(local),
                          "--caption", caption, "--title", "خلاصه صوتی خبرهای هوش مصنوعی"])
+        # User 2026-12-31: delete from Drive after Telegram send.
+        subprocess.run([GWS, "drive", "files", "delete",
+                        "--params", json.dumps({"fileId": file_info["id"]})],
+                       capture_output=True, text=True, timeout=120)
+        return result
     finally:
         local.unlink(missing_ok=True)
 
@@ -414,7 +419,7 @@ def gemini_answer(rows, question):
     attempts = [("custom.gemini", "gemini-helium"),
                 ("custom.gemini-backup", "gemini-helium"),
                 ("custom.gemini-backup2", "gemini-helium"),
-                ("custom.gemini-backup3", "gemini-helium"),
+                ("custom.gemini-backup3", "custom.gemini-backup4", "gemini-helium"),
                 ("custom.gemini", "gemini-4-hydrogen"),
                 ("custom.gemini-backup", "gemini-3.5-flash-lite")]
     for connector, model in attempts:
